@@ -1,0 +1,12 @@
+.DS_Store
+.claude/
+# Raw phone photos: kept on this computer, never uploaded
+/*.jpeg
+/images*/
+# Earlier versions of the pictures
+/assets/cover.jpg
+/assets/portrait.jpg
+/assets/portrait-restored.jpg
+# Earlier design, for comparison
+/index-previous.html
+/mobile-preview.html
