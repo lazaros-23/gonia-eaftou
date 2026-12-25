@@ -10,3 +10,7 @@
 # Earlier design, for comparison
 /index-previous.html
 /mobile-preview.html
+# Manuscripts
+*.docx
+# Cover restored from a phone photo, replaced by the original
+/assets/cover-restored.jpg

@@ -42,10 +42,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .self{position:relative;background:#000;overflow:hidden}
 .self img{position:absolute;top:-3%;left:50%;width:max(118%,94svh);height:auto;mask-image:linear-gradient(#000 58%,#0000 86%),linear-gradient(90deg,#0000,#000 16% 84%,#0000);mask-composite:intersect;transform:translateX(-50%);filter:brightness(calc(.78 + var(--near)*.4));animation:dawn 2.6s ease-out both}
 .wall{position:relative;overflow:hidden;perspective:1500px;background:var(--grain),linear-gradient(90deg,#000a,#0004 4%,#0001 15%,#0000 34%),radial-gradient(circle at var(--x) var(--y),#fffaf0b0,#fffaf000 52%),linear-gradient(168deg,#d9d4ce,#bab3ae 55%,#978f8c)}
-.vol{--w:min(23vw,36svh,370px);--t:calc(var(--w)*.115);position:absolute;top:8.5%;left:50%;width:var(--w);aspect-ratio:1000/1440;margin-left:calc(var(--w)*-.5);transform-style:preserve-3d;transform:rotateY(calc(-27deg + var(--tilt)*9deg)) rotateX(1deg)}
+.vol{--w:min(21.5vw,33svh,350px);--t:calc(var(--w)*.115);position:absolute;top:8.5%;left:50%;width:var(--w);aspect-ratio:806/1280;margin-left:calc(var(--w)*-.5);transform-style:preserve-3d;transform:rotateY(calc(-27deg + var(--tilt)*9deg)) rotateX(1deg)}
 .vol img{position:absolute;inset:0;width:100%;height:100%;transform:translateZ(calc(var(--t)/2))}
 .vol i{position:absolute;top:.6%;left:100%;width:var(--t);height:98.8%;margin-left:calc(var(--t)/-2 - 1px);transform:rotateY(90deg);background:linear-gradient(#0000 80%,#0005),repeating-linear-gradient(90deg,#e9e3d8 0 1px,#cfc7ba 1px 2px,#ded7cb 2px 4px)}
-.cast{position:absolute;top:12%;left:50%;width:min(24vw,37svh,380px);aspect-ratio:1000/1440;margin-left:calc(min(24vw,37svh,380px)*-.42);background:#120d10;opacity:.5;filter:blur(30px);transform:translate(calc(26px - var(--tilt)*46px),14px) skewX(-3deg)}
+.cast{position:absolute;top:12%;left:50%;width:min(22vw,34svh,360px);aspect-ratio:806/1280;margin-left:calc(min(22vw,34svh,360px)*-.42);background:#120d10;opacity:.5;filter:blur(30px);transform:translate(calc(26px - var(--tilt)*46px),14px) skewX(-3deg)}
 h1{position:absolute;inset:auto 0 15.5%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));font-size:min(12.6vw,25svh,190px);line-height:1;perspective:7em;pointer-events:none}
 h1 span{white-space:nowrap}
 h1 span:first-child{color:var(--pale);text-align:right;padding-right:.13em;transform:rotateY(13deg);transform-origin:right;animation:dawn 2s .5s ease-out both}
@@ -73,7 +73,7 @@ h1 span:last-child{padding-left:.13em;transform:rotateY(-13deg);transform-origin
 .split>:first-child{text-align:right}
 #read h2{font-size:clamp(25px,2.2vw,32px)}
 #read .split{margin-bottom:clamp(32px,4vw,52px)}#read .split p{margin:0}
-.book{--w:min(480px,46vw,max(340px,50svh));position:relative;width:calc(var(--w)*2);aspect-ratio:1000/720;margin:auto;perspective:2400px;transition:translate .8s cubic-bezier(.4,0,.2,1);touch-action:pan-y;outline-offset:10px}
+.book{--w:min(480px,46vw,max(330px,46svh));position:relative;width:calc(var(--w)*2);aspect-ratio:1612/1280;margin:auto;perspective:2400px;transition:translate .8s cubic-bezier(.4,0,.2,1);touch-action:pan-y;outline-offset:10px}
 .book::after{content:"";position:absolute;inset:auto 2% -26px;height:46px;background:#120d10;opacity:.42;filter:blur(20px);z-index:-1}
 #read{isolation:isolate}
 .book.closed{translate:-25% 0}.book.closed::after{left:51%}
@@ -85,21 +85,27 @@ h1 span:last-child{padding-left:.13em;transform:rotateY(-13deg);transform-origin
 .leaf{transform-style:preserve-3d;transform-origin:left;z-index:3}
 .leaf .page{backface-visibility:hidden}
 .leaf .back{transform:rotateY(180deg)}
-.page{position:absolute;inset:0;background:var(--paper);color:var(--print);padding:24% 3% 7% 9%;display:flex;flex-direction:column;overflow:hidden auto}
+.page{position:absolute;inset:0;background:var(--paper);color:var(--print);padding:19% 4% 6% 9%;display:flex;flex-direction:column;overflow:hidden auto}
 .page.odd{background:linear-gradient(90deg,#0004,#0001 7%,#0000 18%),var(--paper)}
 .page.even{background:linear-gradient(270deg,#0004,#0001 7%,#0000 18%),var(--paper)}
 .page.none{background:none}
-.page.cover{padding:0;background:#777 url(assets/cover-restored.jpg) center/100% 100%}
-.page.inside{background:linear-gradient(270deg,#000a,#0000 16%),linear-gradient(160deg,#2c2829,#171415)}
+.page.cover{padding:0;background:#777 url(assets/book-cover.jpg) center/100% 100%}
+.page.inside{background:linear-gradient(270deg,#0006,#0001 9%,#0000 20%),linear-gradient(165deg,#c3c8c8,#8d9696)}
 .page h3{font:italic 500 clamp(20px,2.1vw,25px)/1.2 var(--text);margin:0 0 1.3em}
 .poem{margin:0;font:italic max(14.5px,calc(var(--w)*.0395))/1.65 var(--text)}
 .poem span{display:block;padding-left:1.4em;text-indent:-1.4em;min-height:1.65em}
-.folio{margin:auto 0 0;padding-top:24px;text-align:center;font-size:16px;font-variant-numeric:lining-nums}
+.page>*{flex:none}
+.probe{visibility:hidden}
+.folio{margin:auto 0 0;padding-top:14px;text-align:center;font-size:16px;font-variant-numeric:lining-nums}
 .mid{margin:auto;text-align:center;font-size:19px}
 .mid b{display:block;font:400 clamp(28px,3.2vw,40px)/1.1 var(--didot);margin:.5em 0}
 .mid p{margin:.4em 0}
+.buy{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border:1px solid currentColor;text-decoration:none;transition:background-color .25s,color .25s}
+.mid .buy{margin:1.3em 0 .5em}.mid .buy:hover{background:var(--print);color:var(--paper)}
+.mid .shop{font-size:16px;font-style:italic}
+#author .buy{margin-top:34px;font-size:20px}#author .buy:hover{background:var(--pale);color:#000}
 .list{margin:0;padding:0;list-style:none}
-.list button{border-bottom:1px solid #0003;width:100%;min-height:44px;text-align:left}
+.list button{border-bottom:1px solid #0003;width:100%;min-height:40px;text-align:left}
 .turn{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;max-width:560px;margin:44px auto 0}
 .turn button{min-height:46px;padding:0 14px;text-decoration:underline 1px #0000;text-underline-offset:.3em;transition:text-decoration-color .25s}
 #prev{justify-self:end}#next{justify-self:start}
@@ -164,7 +170,7 @@ h1 span:last-child{padding-left:.13em;transform:rotateY(-13deg);transform-origin
 #author{background:#000;color:var(--pale);padding:clamp(88px,13vw,200px) max(5vw,20px) clamp(72px,9vw,140px)}
 #author h2{font-size:clamp(34px,4.6vw,68px)}
 #author p{margin:0 0 1em;font-size:clamp(19px,1.6vw,22px);max-width:29em}
-#author p:last-child{margin:0}
+#author p:last-of-type{margin:0}
 footer{background:#000;color:#b5afa6;padding:0 max(5vw,20px) 40px}
 
 @media(max-width:700px){
@@ -181,15 +187,16 @@ footer{background:#000;color:#b5afa6;padding:0 max(5vw,20px) 40px}
  h1 span:last-child{color:var(--pale)}
  .wall::after{content:"εαυτού" / "";position:absolute;left:0;bottom:calc(var(--foot) - var(--band));padding-left:.13em;font:400 var(--title)/1 var(--didot);transform:translateX(calc(var(--dx,0px)*-1)) perspective(7em) rotateY(-13deg);transform-origin:left}
  .by,.hero nav{z-index:3;left:0;right:0;padding:0 20px;color:var(--pale)}
- .by{bottom:56px;color:#cfc9bf}.hero nav{bottom:12px;gap:0 26px;font-size:18px}
+ .by{bottom:56px;color:#cfc9bf}.hero nav{bottom:12px;gap:0;justify-content:space-between;max-width:400px;font-size:min(18px,4.7vw)}
  #verse blockquote{font-size:min(8.3vw,44px);line-height:1.42}
  .split{grid-template-columns:minmax(0,1fr);row-gap:8px}
  #read .split>*{text-align:center}
- .book{--w:min(86vw,400px,54svh);width:var(--w);aspect-ratio:1000/1440}
+ .book{--w:min(86vw,400px,max(44svh,304px));width:var(--w);aspect-ratio:806/1280}
  .book.closed{translate:none}.book.closed::after{left:2%}
  .side.l{display:none}.side.r,.leaf{left:0;width:100%}
- .turn{gap:6px}#where{min-width:6.5em}
- .page h3{font-size:23px}.poem{font-size:17.5px}.page{padding:20% 5% 7% 9%}
+ #read{padding-top:40px}#read .split{margin-bottom:28px}
+ .turn{gap:6px;margin-top:20px}#where{min-width:6.5em}
+ .page h3{font-size:23px}.poem{font-size:17.5px}.page{padding:15% 5% 6% 9%}
  #author .split{row-gap:28px}#author .split>*,footer .split>:first-child{text-align:left}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}#verse{height:100svh}#enter{height:auto}}
@@ -198,10 +205,10 @@ footer{background:#000;color:#b5afa6;padding:0 max(5vw,20px) 40px}
 <body>
 <header id="enter"><div class="hero" id="hero">
  <div class="self"><img src="assets/author.jpg" width="1600" height="1600" alt="Ο Α.Ι. Πασχαλίδης, με μαύρο πουλόβερ, σκύβει προς τον φακό μέσα από το σκοτάδι"></div>
- <div class="wall"><div class="cast"></div><div class="vol"><i></i><img src="assets/cover-restored.jpg" width="1600" height="2304" alt="Το εξώφυλλο του βιβλίου «Γωνιά εαυτού», εκδόσεις Ενύπνιο"></div></div>
+ <div class="wall"><div class="cast"></div><div class="vol"><i></i><img src="assets/book-cover.jpg" width="806" height="1280" alt="Το εξώφυλλο του βιβλίου «Γωνιά εαυτού», εκδόσεις Ενύπνιο"></div></div>
  <h1><span>Γωνιά</span> <span>εαυτού</span></h1>
  <p class="by">Ποίηση του Α.Ι. Πασχαλίδη</p>
- <nav aria-label="Πλοήγηση"><a href="#read">Διαβάστε</a><a href="#contents">Περιεχόμενα</a><a href="#author">Ο ποιητής</a></nav>
+ <nav aria-label="Πλοήγηση"><a href="#read">Διαβάστε</a><a href="#contents">Περιεχόμενα</a><a href="#author">Ο ποιητής</a><a href="https://www.politeianet.gr/el/products/9786182500507-gonia-eaftou" target="_blank" rel="noopener">Αγορά</a></nav>
 </div></header>
 <main>
  <section id="verse" aria-label="Ασυμφωνία"><div>
@@ -231,6 +238,7 @@ footer{background:#000;color:#b5afa6;padding:0 max(5vw,20px) 40px}
    <p>Ο Α.Ι. Πασχαλίδης γεννήθηκε το 1989 και μεγάλωσε στην Ιερισσό της Χαλκιδικής. Σπούδασε Λογιστική και Χρηματοοικονομική στο Πανεπιστήμιο Μακεδονίας, και συνέχισε με μεταπτυχιακές σπουδές στη Φιλοσοφία στο ΑΠΘ και στη Λογική και Μεταφυσική στα Πανεπιστήμια Σεντ Άντριους και Στέρλινγκ της Σκωτίας.</p>
    <p>Είναι υποψήφιος διδάκτορας Φιλοσοφίας στο Πανεπιστήμιο του Νότιγχαμ στην Αγγλία. Έχει ζήσει και εργαστεί, μεταξύ άλλων, σε Βαρσοβία, Πράγα, και Βρυξέλλες.</p>
    <p>Το <i>Γωνιά εαυτού</i> είναι η πρώτη του ποιητική συλλογή.</p>
+   <a class="buy" href="https://www.politeianet.gr/el/products/9786182500507-gonia-eaftou" target="_blank" rel="noopener">Αποκτήστε το βιβλίο</a>
   </div>
  </div></section>
 </main>
@@ -243,22 +251,48 @@ const $=i=>document.getElementById(i), book=$('book'), poems=window.POEMS||[];
 const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
 const small=matchMedia('(max-width:700px)'), calm=matchMedia('(prefers-reduced-motion:reduce)');
 
-// Page order. Even positions fall on the left of a spread, odd ones on the right.
 // Printed page numbers come from contents.js.
 const {opening,sections}=window.CONTENTS, cut=l=>l.split('|').map(x=>x.trim());
 const folio=Object.fromEntries([opening,...sections.flatMap(x=>x[1].split('\n'))].map(cut));
 const blank={cls:'',html:'',skip:1,name:''};
-const pages=[
- {cls:'none',html:'',skip:1},
- {cls:'cover',html:'',name:'Εξώφυλλο',label:'Εξώφυλλο: Γωνιά εαυτού'},
- {cls:'inside',html:'',skip:1},
- {cls:'',name:'Τίτλος',html:'<div class="mid"><p>Α.Ι. Πασχαλίδης</p><b>Γωνιά εαυτού</b><p>ποίηση</p></div>'},
- // The list of poems is only worth a page once there are three or more.
- poems.length<3?blank:{cls:'',name:'Περιεχόμενα',html:'<h3>Σε αυτή την έκδοση</h3><ul class="list">'+poems.map((p,i)=>`<li><button data-go="${5+i}">${esc(p.title)}</button></li>`).join('')+'</ul>'},
- ...poems.map(p=>({cls:'',name:p.title,html:`<h3>${esc(p.title)}</h3><p class="poem">${p.text.split('\n').map(l=>`<span>${esc(l)}</span>`).join('')}</p>${folio[p.title]?`<p class="folio">[ ${folio[p.title]} ]</p>`:''}`})),
-];
-if(pages.length%2===0)pages.push(blank);
-pages.push({cls:'',name:'Τέλος',html:'<div class="mid"><p>Τα υπόλοιπα ποιήματα θα τα βρείτε στο έντυπο βιβλίο.</p><p>Εκδόσεις Ενύπνιο</p></div>'});
+const sheet=(p,lines,first)=>(first?`<h3>${esc(p.title)}</h3>`:'')+`<p class="poem">${lines.map(l=>`<span>${esc(l)}</span>`).join('')}</p><p class="folio">${first&&folio[p.title]?`[ ${folio[p.title]} ]`:'&nbsp;'}</p>`;
+
+// Split each poem into as many pages as it needs at the current page size.
+function split(p){
+ const probe=document.createElement('div'); probe.className='page probe'; $('right').append(probe);
+ const room=()=>probe.getBoundingClientRect().bottom-parseFloat(getComputedStyle(probe).paddingBottom)+.5;
+ const trim=a=>{a=[...a];while(a.length&&!a[0].trim())a.shift();while(a.length&&!a.at(-1).trim())a.pop();return a};
+ const fits=(a,first)=>{probe.innerHTML=sheet(p,a,first);return probe.lastChild.getBoundingClientRect().bottom<=room()};
+ const parts=[]; let rest=trim(p.text.split('\n'));
+ while(rest.length){
+  let n=rest.length; const first=!parts.length;
+  while(n>1&&!fits(trim(rest.slice(0,n)),first))n--;
+  if(n<rest.length){
+   // prefer to turn the page between stanzas, and never leave one or two lines alone
+   const gap=rest.slice(0,n+1).findLastIndex(l=>!l.trim()); if(gap>n*.55)n=gap;
+   else if(rest.length-n<3&&n>5)n-=2;
+  }
+  parts.push(trim(rest.slice(0,n))); rest=trim(rest.slice(n));
+ }
+ probe.remove(); return parts;
+}
+
+// Page order. Even positions fall on the left of a spread, odd ones on the right.
+let pages=[], start=[];
+function build(){
+ pages=[
+  {cls:'none',html:'',skip:1},
+  {cls:'cover',html:'',name:'Εξώφυλλο',label:'Εξώφυλλο: Γωνιά εαυτού'},
+  {cls:'inside',html:'',skip:1},
+  {cls:'',name:'Τίτλος',html:'<div class="mid"><p>Α.Ι. Πασχαλίδης</p><b>Γωνιά εαυτού</b><p>ποίηση</p></div>'},
+  // The list of poems is only worth a page once there are three or more.
+  poems.length<3?blank:{cls:'',name:'Περιεχόμενα',html:'<h3>Σε αυτή την έκδοση</h3><ul class="list">'+poems.map((p,i)=>`<li><button data-go="${i}">${esc(p.title)}</button></li>`).join('')+'</ul>'},
+ ];
+ poems.forEach((p,i)=>{start[i]=pages.length; split(p).forEach((a,k)=>pages.push({cls:'',name:p.title,html:sheet(p,a,!k)}))});
+ if(pages.length%2===0)pages.push(blank);
+ pages.push({cls:'',name:'Τέλος',html:'<div class="mid"><p>Τα υπόλοιπα ποιήματα θα τα βρείτε στο έντυπο βιβλίο.</p><a class="buy" href="https://www.politeianet.gr/el/products/9786182500507-gonia-eaftou" target="_blank" rel="noopener">Αποκτήστε το βιβλίο</a><p class="shop">από το βιβλιοπωλείο Πολιτεία</p></div>'});
+}
+build();
 
 const draw=(i,back)=>{const p=pages[i];return `<div class="page ${i%2?'odd':'even'} ${p.cls} ${back?'back':''}"${p.label?` role="img" aria-label="${p.label}"`:''}>${p.html}</div>`};
 const base=i=>i-i%2;
@@ -306,11 +340,23 @@ let x0=null,swiped=false;
 book.onpointerdown=e=>{x0=e.clientX;swiped=false};
 book.onpointerup=e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40&&!String(getSelection())){swiped=true;go(step(dx<0?1:-1))}};
 book.onclick=e=>{
- if(swiped||String(getSelection()))return;
- const b=e.target.closest('[data-go]'); if(b)return go(+b.dataset.go);
+ if(swiped||String(getSelection())||e.target.closest('a'))return;
+ const b=e.target.closest('[data-go]'); if(b)return go(start[b.dataset.go]);
  const r=book.getBoundingClientRect(); go(step(!small.matches&&e.clientX<r.left+r.width/2?-1:1));
 };
-small.onchange=()=>{if(pages[at].skip)at=base(at)+1;settle()};
+// Lay the pages out again when their size or the font changes, and stay on the same poem.
+let size='';
+function relay(force){
+ const now=$('right').clientWidth+'x'+$('right').clientHeight; if(busy||(now===size&&!force))return; size=now;
+ const name=pages[at].name, i=poems.findIndex(p=>p.title===name), off=i<0?0:at-start[i];
+ build();
+ at=i<0?Math.max(1,name?pages.findIndex(p=>p.name===name):at):Math.min(start[i]+off,(start[i+1]??pages.length)-1);
+ if(pages[at].skip)at=base(at)+1;
+ settle();
+}
+small.addEventListener('change',()=>relay(1));
+let wait=0; addEventListener('resize',()=>{clearTimeout(wait);wait=setTimeout(relay,200)});
+document.fonts?.ready.then(()=>relay(1));
 settle();
 
 // The cover is already in the hero, so the book opens by itself the first time it is properly in view.
@@ -321,7 +367,7 @@ const toc=$('toc'), stage=$('stage'), sect=$('contents'), END='ΠΟΙΗΣΗ';
 const pinned=matchMedia('(min-width:701px) and (min-height:560px), (max-width:700px) and (min-height:540px)');
 const row=l=>{
  const [t,n]=cut(l), i=poems.findIndex(p=>p.title===t);
- return (i<0?`<span>${esc(t)}</span>`:`<button data-poem="${5+i}" title="Διαβάστε το ποίημα">${esc(t)}</button>`)+`<span class="num">${esc(n)}</span>`;
+ return (i<0?`<span>${esc(t)}</span>`:`<button data-poem="${i}" title="Διαβάστε το ποίημα">${esc(t)}</button>`)+`<span class="num">${esc(n)}</span>`;
 };
 $('opening').innerHTML=row(opening);
 toc.innerHTML=sections.map(([name,list],i)=>{
@@ -332,7 +378,7 @@ const open=k=>heads.forEach((h,i)=>{h.setAttribute('aria-expanded',i===k);$('s'+
 const isOpen=h=>h.getAttribute('aria-expanded')==='true';
 sect.onclick=e=>{
  const p=e.target.closest('[data-poem]');
- if(p){$('read').scrollIntoView();book.focus({preventScroll:true});return go(+p.dataset.poem)}
+ if(p){$('read').scrollIntoView();book.focus({preventScroll:true});return go(start[p.dataset.poem])}
  const h=e.target.closest('h3 button'), i=heads.indexOf(h); if(i<0)return;
  if(pinned.matches)return scrollTo({top:sect.offsetTop+(sect.offsetHeight-stage.offsetHeight)*i/last});
  const y=h.getBoundingClientRect().top;
@@ -340,7 +386,7 @@ sect.onclick=e=>{
  scrollBy({top:h.getBoundingClientRect().top-y,behavior:'instant'});
 };
 document.querySelector('[data-title]').onclick=e=>{
- e.preventDefault(); $('read').scrollIntoView(); go(5+poems.findIndex(p=>p.title===e.currentTarget.dataset.title));
+ e.preventDefault(); $('read').scrollIntoView(); go(start[poems.findIndex(p=>p.title===e.currentTarget.dataset.title)]);
 };
 
 // The light on the two walls for each of the twelve sections.
