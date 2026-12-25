@@ -73,7 +73,8 @@ h1 span:last-child{padding-left:.13em;transform:rotateY(-13deg);transform-origin
 .split>:first-child{text-align:right}
 #read h2{font-size:clamp(25px,2.2vw,32px)}
 #read .split{margin-bottom:clamp(32px,4vw,52px)}#read .split p{margin:0}
-.book{--w:min(480px,46vw,max(330px,46svh));position:relative;width:calc(var(--w)*2);aspect-ratio:1612/1280;margin:auto;perspective:2400px;transition:translate .8s cubic-bezier(.4,0,.2,1);touch-action:pan-y;outline-offset:10px}
+.book{--w:min(480px,46vw,max(330px,46svh));position:relative;width:calc(var(--w)*2);aspect-ratio:1612/1280;margin:auto;perspective:2400px;transition:translate .8s cubic-bezier(.4,0,.2,1);outline-offset:10px;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.book,.book *{touch-action:pan-y}.book.held,.book.held *{cursor:grabbing}
 .book::after{content:"";position:absolute;inset:auto 2% -26px;height:46px;background:#120d10;opacity:.42;filter:blur(20px);z-index:-1}
 #read{isolation:isolate}
 .book.closed{translate:-25% 0}.book.closed::after{left:51%}
@@ -82,7 +83,10 @@ h1 span:last-child{padding-left:.13em;transform:rotateY(-13deg);transform-origin
 /* the block of pages beneath */
 .book:not(.closed) .side.r::before,.book:not(.closed) .side.l::before{content:"";position:absolute;inset:3px -7px -5px 0;background:repeating-linear-gradient(90deg,#d8d1c4 0 1px,#efe9de 1px 2px)}
 .book:not(.closed) .side.l::before{inset:3px 0 -5px -4px}
-.leaf{transform-style:preserve-3d;transform-origin:left;z-index:3}
+@property --k{syntax:"<number>";inherits:true;initial-value:0}
+.leaf{transform-style:preserve-3d;transform-origin:left;z-index:3;will-change:transform}
+.leaf .page::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#1a14180d,#1a141866);opacity:var(--k)}
+.leaf .back::after{background:linear-gradient(270deg,#1a14180d,#1a141852)}
 .leaf .page{backface-visibility:hidden}
 .leaf .back{transform:rotateY(180deg)}
 .page{position:absolute;inset:0;background:var(--paper);color:var(--print);padding:19% 4% 6% 9%;display:flex;flex-direction:column;overflow:hidden auto}
@@ -107,10 +111,10 @@ h1 span:last-child{padding-left:.13em;transform:rotateY(-13deg);transform-origin
 .list{margin:0;padding:0;list-style:none}
 .list button{border-bottom:1px solid #0003;width:100%;min-height:40px;text-align:left}
 .turn{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;max-width:560px;margin:44px auto 0}
-.turn button{min-height:46px;padding:0 14px;text-decoration:underline 1px #0000;text-underline-offset:.3em;transition:text-decoration-color .25s}
+.turn button{min-width:48px;min-height:46px;font-size:22px;opacity:.7;transition:opacity .25s}
 #prev{justify-self:end}#next{justify-self:start}
-.turn button:hover:not(:disabled){text-decoration-color:currentColor}
-.turn button:disabled{opacity:.4;cursor:default}
+.turn button:hover:not(:disabled){opacity:1}
+.turn button:disabled{opacity:.25;cursor:default}
 #where{min-width:8.5em;text-align:center;font-style:italic}
 
 /* Contents. Small or very short screens: a list that folds open. */
@@ -223,7 +227,7 @@ footer{background:#000;color:#b5afa6;padding:0 max(5vw,20px) 40px}
   <div class="book closed" id="book" tabindex="0" role="group" aria-label="Βιβλίο. Γυρίστε σελίδα με τα βέλη.">
    <div class="side l" id="left"></div><div class="side r" id="right"></div>
   </div>
-  <div class="turn"><button id="prev">Πίσω</button><span id="where" aria-live="polite"></span><button id="next">Επόμενη</button></div>
+  <div class="turn"><button id="prev" aria-label="Προηγούμενη σελίδα">←</button><span id="where" aria-live="polite"></span><button id="next" aria-label="Επόμενη σελίδα">→</button></div>
  </section>
  <section id="contents"><div class="stage" id="stage">
   <div class="plane"></div><div class="plane"></div>
@@ -284,7 +288,7 @@ function build(){
   {cls:'none',html:'',skip:1},
   {cls:'cover',html:'',name:'Εξώφυλλο',label:'Εξώφυλλο: Γωνιά εαυτού'},
   {cls:'inside',html:'',skip:1},
-  {cls:'',name:'Τίτλος',html:'<div class="mid"><p>Α.Ι. Πασχαλίδης</p><b>Γωνιά εαυτού</b><p>ποίηση</p></div>'},
+  {cls:'',name:'Σύρετε τη σελίδα',html:'<div class="mid"><p>Α.Ι. Πασχαλίδης</p><b>Γωνιά εαυτού</b><p>ποίηση</p></div>'},
   // The list of poems is only worth a page once there are three or more.
   poems.length<3?blank:{cls:'',name:'Περιεχόμενα',html:'<h3>Σε αυτή την έκδοση</h3><ul class="list">'+poems.map((p,i)=>`<li><button data-go="${i}">${esc(p.title)}</button></li>`).join('')+'</ul>'},
  ];
@@ -295,7 +299,7 @@ function build(){
 build();
 
 const draw=(i,back)=>{const p=pages[i];return `<div class="page ${i%2?'odd':'even'} ${p.cls} ${back?'back':''}"${p.label?` role="img" aria-label="${p.label}"`:''}>${p.html}</div>`};
-const base=i=>i-i%2;
+const base=i=>i-i%2, clamp=v=>Math.min(1,Math.max(0,v));
 let at=1, busy=false;
 
 function step(d){
@@ -315,34 +319,86 @@ function settle(){
  $('left').innerHTML=small.matches?'':draw(b); $('right').innerHTML=draw(small.matches?at:b+1);
  label();
 }
-async function go(n){
- if(busy||!ok(n)||n===at)return;
- const from=at, fwd=n>from; 
- if(!small.matches&&base(n)===base(from)){at=n;return}
- at=n;
- if(calm.matches||!book.animate)return settle();
- busy=true;
+// Lift the page that leads to n. The caller moves it with to(p), 0 to 1, then lets it fall with drop().
+const angle=(p,end)=>Math.acos(1-(1-Math.cos(end*Math.PI/180))*p)*180/Math.PI; // the page's edge keeps up with the finger
+function lift(n){
+ const from=at, fwd=n>from, one=small.matches, end=one?100:180, lo=fwd?from:n, hi=fwd?n:from;
  const leaf=document.createElement('div'); leaf.className='leaf';
- const one=small.matches, lo=fwd?from:n, hi=fwd?n:from;
  leaf.innerHTML=one?draw(lo):draw(base(lo)+1)+draw(base(hi),1);
- if(one){$('right').innerHTML=draw(hi)}
- else{$('left').innerHTML=draw(base(lo));$('right').innerHTML=draw(base(hi)+1)}
- book.append(leaf); label();
- const k=[{transform:'rotateY(0deg)'},{transform:`rotateY(${one?-100:-180}deg)`}];
- const ms=one?550:850;
- try{const a=leaf.animate(fwd?k:k.reverse(),{duration:ms,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
-  await Promise.race([a.finished,new Promise(done=>setTimeout(done,ms+150))])}catch{}
- leaf.remove(); busy=false; settle();
+ // Old pages are hidden, not removed: a phone drops the touch if the element under the finger disappears.
+ const lay=(el,html)=>{for(const c of el.children)c.style.visibility='hidden';el.insertAdjacentHTML('beforeend',html)};
+ if(one)lay($('right'),draw(hi));
+ else{lay($('left'),draw(base(lo)));lay($('right'),draw(base(hi)+1))}
+ const pose=d=>({transform:`rotateY(${-d}deg)`,'--k':Math.sin(Math.min(d,180)*Math.PI/180)});
+ let deg=fwd?0:end;
+ const set=d=>{deg=d;const k=pose(d);leaf.style.transform=k.transform;leaf.style.setProperty('--k',k['--k'])};
+ set(deg); book.append(leaf); busy=true;
+ return{
+  to(p){const d=angle(clamp(p),end);set(fwd?d:end-d)},
+  async drop(done,quick){
+   const goal=done===fwd?end:0, left=Math.abs(goal-deg)/end, ms=quick?180+420*left:(one?650:950)*Math.max(.35,left);
+   if(done){at=n;label()}
+   const steps=[0,.25,.5,.75,1].map(t=>pose(deg+(goal-deg)*t));
+   try{const m=leaf.animate(steps,{duration:ms,easing:quick?'cubic-bezier(.2,.7,.3,1)':'cubic-bezier(.45,.05,.2,1)',fill:'forwards'});
+    await Promise.race([m.finished,new Promise(ok=>setTimeout(ok,ms+150))])}catch{}
+   leaf.remove(); busy=false; settle();
+  }};
+}
+function go(n){
+ if(busy||!ok(n)||n===at)return;
+ if(!small.matches&&base(n)===base(at)){at=n;return}
+ if(calm.matches||!book.animate){at=n;return settle()}
+ lift(n).drop(true);
 }
 $('next').onclick=()=>go(step(1)); $('prev').onclick=()=>go(step(-1));
 book.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();go(step(d))}};
-let x0=null,swiped=false;
-book.onpointerdown=e=>{x0=e.clientX;swiped=false};
-book.onpointerup=e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40&&!String(getSelection())){swiped=true;go(step(dx<0?1:-1))}};
+
+// Drag a page: finger, mouse or two fingers on a trackpad
+const travel=()=>book.clientWidth*(small.matches?.85:.8);
+let grab=null, swiped=false;
+book.onpointerdown=e=>{
+ swiped=false; if(busy||grab||!e.isPrimary||e.button)return;
+ grab={id:e.pointerId,x:e.clientX,y:e.clientY,at:e.clientX,time:e.timeStamp,speed:0};
+};
+book.onpointermove=e=>{
+ if(!grab||e.pointerId!==grab.id)return;
+ const dx=e.clientX-grab.x;
+ if(!grab.dir){
+  if(Math.abs(dx)<7||Math.abs(dx)<Math.abs(e.clientY-grab.y))return;
+  grab.dir=dx<0?1:-1; swiped=true; grab.x=e.clientX; book.setPointerCapture(e.pointerId);
+  const n=step(grab.dir); if(busy||!ok(n)){grab=null;return}
+  if(!calm.matches)grab.leaf=lift(n); else{grab=null;return go(n)}
+  book.classList.add('held'); return;
+ }
+ const dt=e.timeStamp-grab.time; if(dt>0)grab.speed=.6*grab.speed+.4*(e.clientX-grab.at)/dt;
+ grab.at=e.clientX; grab.time=e.timeStamp; grab.p=-dx*grab.dir/travel(); grab.leaf.to(grab.p);
+};
+const release=e=>{
+ if(!grab||e.pointerId!==grab.id)return;
+ const g=grab; grab=null; book.classList.remove('held'); if(!g.leaf)return;
+ const v=e.timeStamp-g.time>90?0:-g.speed*g.dir; // a page held still falls by its position, a flick by its speed
+ g.leaf.drop(e.type==='pointerup'&&(v>.3||g.p>.32&&v>-.3),true);
+};
+book.onpointerup=book.onpointercancel=release;
+book.ondragstart=e=>e.preventDefault();
+let roll2=null, rest=0;
+book.addEventListener('wheel',e=>{
+ if(Math.abs(e.deltaX)<=Math.abs(e.deltaY)*1.2)return;
+ e.preventDefault(); // otherwise the browser goes back a page
+ clearTimeout(rest);
+ rest=setTimeout(()=>{const w=roll2;roll2=null;if(w?.leaf)w.leaf.drop(w.p>.3,true)},110);
+ if(!roll2){
+  const dir=e.deltaX>0?1:-1, n=step(dir); if(busy||!ok(n)||calm.matches){roll2={};return}
+  roll2={dir,p:0,leaf:lift(n)};
+ }
+ const w=roll2; if(!w.leaf)return; // the rest of the gesture's momentum is ignored
+ w.p+=e.deltaX*w.dir/travel(); w.leaf.to(w.p);
+ if(w.p>.4){w.leaf.drop(true,true);w.leaf=null}
+},{passive:false});
 book.onclick=e=>{
- if(swiped||String(getSelection())||e.target.closest('a'))return;
+ if(swiped||e.target.closest('a'))return;
  const b=e.target.closest('[data-go]'); if(b)return go(start[b.dataset.go]);
- const r=book.getBoundingClientRect(); go(step(!small.matches&&e.clientX<r.left+r.width/2?-1:1));
+ const r=book.getBoundingClientRect(); go(step((e.clientX-r.left)/r.width<(small.matches?.28:.5)?-1:1));
 };
 // Lay the pages out again when their size or the font changes, and stay on the same poem.
 let size='';
@@ -395,7 +451,7 @@ const NIGHT=6, mix=(a,b,t)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t))})`;
 const light=k=>k<NIGHT
  ?[mix([203,197,191],[150,142,138],k/(NIGHT-1)),mix([227,223,217],[186,179,173],k/(NIGHT-1))]
  :[mix([24,21,22],[0,0,0],(k-NIGHT)/(last-NIGHT)),mix([56,51,52],[0,0,0],(k-NIGHT)/(last-NIGHT))];
-const planes=stage.querySelectorAll('.plane'), clamp=v=>Math.min(1,Math.max(0,v));
+const planes=stage.querySelectorAll('.plane');
 let now=-1;
 function roll(){
  const room=sect.offsetHeight-stage.offsetHeight, raw=clamp(-sect.getBoundingClientRect().top/room)*last;
