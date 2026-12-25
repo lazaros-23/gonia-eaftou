@@ -14,3 +14,4 @@
 *.docx
 # Cover restored from a phone photo, replaced by the original
 /assets/cover-restored.jpg
+/light-preview.html

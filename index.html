@@ -24,6 +24,8 @@
 <style>
 :root{color-scheme:light;
  --left:#cbc5bf;--right:#e3dfd9;--ink:#141315;--paper:#f4f1ea;--print:#1a1718;--pale:#f1ede6;--axis:clamp(18px,2.6vw,44px);
+ /* set by daylight.js; these are the midday values */
+ --w1:#d9d4ce;--w2:#bab3ae;--w3:#978f8c;--glow:#fffaf0b0;--glow0:#fffaf000;--dim:1;--sun:#fffdf69e;--sx:19%;--sy:26%;--sh:34%;--sk:0deg;--cx:26px;--cy:14px;
  --didot:"GFS Didot",Didot,"Times New Roman",serif;--text:"EB Garamond",Georgia,serif;
  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .09 0 0 0 0 .09 0 0 0 .55 -.12'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.34'/%3E%3C/svg%3E");
  /* Two walls meeting at the middle of the screen */
@@ -41,11 +43,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hero{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:100svh;min-height:560px;max-height:1100px;overflow:clip;--x:60%;--y:24%;--tilt:0;--near:.5}
 .self{position:relative;background:#000;overflow:hidden}
 .self img{position:absolute;top:-3%;left:50%;width:max(118%,94svh);height:auto;mask-image:linear-gradient(#000 58%,#0000 86%),linear-gradient(90deg,#0000,#000 16% 84%,#0000);mask-composite:intersect;transform:translateX(-50%);filter:brightness(calc(.78 + var(--near)*.4));animation:dawn 2.6s ease-out both}
-.wall{position:relative;overflow:hidden;perspective:1500px;background:var(--grain),linear-gradient(90deg,#000a,#0004 4%,#0001 15%,#0000 34%),radial-gradient(circle at var(--x) var(--y),#fffaf0b0,#fffaf000 52%),linear-gradient(168deg,#d9d4ce,#bab3ae 55%,#978f8c)}
+.wall{position:relative;overflow:hidden;perspective:1500px;background:var(--grain),linear-gradient(90deg,#000a,#0004 4%,#0001 15%,#0000 34%),radial-gradient(circle at var(--x) var(--y),var(--glow),var(--glow0) 52%),linear-gradient(168deg,var(--w1),var(--w2) 55%,var(--w3))}
 .vol{--w:min(21.5vw,33svh,350px);--t:calc(var(--w)*.115);position:absolute;top:8.5%;left:50%;width:var(--w);aspect-ratio:806/1280;margin-left:calc(var(--w)*-.5);transform-style:preserve-3d;transform:rotateY(calc(-27deg + var(--tilt)*9deg)) rotateX(1deg)}
+.vol img,.vol i{filter:brightness(var(--dim))}
 .vol img{position:absolute;inset:0;width:100%;height:100%;transform:translateZ(calc(var(--t)/2))}
 .vol i{position:absolute;top:.6%;left:100%;width:var(--t);height:98.8%;margin-left:calc(var(--t)/-2 - 1px);transform:rotateY(90deg);background:linear-gradient(#0000 80%,#0005),repeating-linear-gradient(90deg,#e9e3d8 0 1px,#cfc7ba 1px 2px,#ded7cb 2px 4px)}
-.cast{position:absolute;top:12%;left:50%;width:min(22vw,34svh,360px);aspect-ratio:806/1280;margin-left:calc(min(22vw,34svh,360px)*-.42);background:#120d10;opacity:.5;filter:blur(30px);transform:translate(calc(26px - var(--tilt)*46px),14px) skewX(-3deg)}
+/* a soft patch of sunlight, crossing the wall during the day */
+.sun{position:absolute;left:calc(var(--sx) - 12%);top:calc(var(--sy) - 14%);width:88%;height:calc(var(--sh) + 28%);background:radial-gradient(closest-side,var(--sun),#0000);transform:skewY(var(--sk));pointer-events:none}
+.cast{position:absolute;top:12%;left:50%;width:min(22vw,34svh,360px);aspect-ratio:806/1280;margin-left:calc(min(22vw,34svh,360px)*-.42);background:#120d10;opacity:.5;filter:blur(30px);transform:translate(calc(var(--cx) - var(--tilt)*46px),var(--cy)) skewX(-3deg)}
 h1{position:absolute;inset:auto 0 15.5%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));font-size:min(12.6vw,25svh,190px);line-height:1;perspective:7em;pointer-events:none}
 h1 span{white-space:nowrap}
 h1 span:first-child{color:var(--pale);text-align:right;padding-right:.13em;transform:rotateY(13deg);transform-origin:right;animation:dawn 2s .5s ease-out both}
@@ -93,14 +98,14 @@ h1 span:last-child{padding-left:.13em;transform:rotateY(-13deg);transform-origin
 .page.odd{background:linear-gradient(90deg,#0004,#0001 7%,#0000 18%),var(--paper)}
 .page.even{background:linear-gradient(270deg,#0004,#0001 7%,#0000 18%),var(--paper)}
 .page.none{background:none}
-.page.cover{padding:0;background:#777 url(assets/book-cover.jpg) center/100% 100%}
-.page.inside{background:linear-gradient(270deg,#0006,#0001 9%,#0000 20%),linear-gradient(165deg,#c3c8c8,#8d9696)}
+.page.cover{filter:brightness(var(--dim));padding:0;background:#777 url(assets/book-cover.jpg) center/100% 100%}
+.page.inside{filter:brightness(var(--dim));background:linear-gradient(270deg,#0006,#0001 9%,#0000 20%),linear-gradient(165deg,#c3c8c8,#8d9696)}
 .page h3{font:italic 500 clamp(20px,2.1vw,25px)/1.2 var(--text);margin:0 0 1.3em}
 .poem{margin:0;font:italic max(14.5px,calc(var(--w)*.0395))/1.65 var(--text)}
 .poem span{display:block;padding-left:1.4em;text-indent:-1.4em;min-height:1.65em}
 .page>*{flex:none}
 .probe{visibility:hidden}
-.folio{margin:auto 0 0;padding-top:14px;text-align:center;font-size:16px;font-variant-numeric:lining-nums}
+.folio{position:relative;margin:auto 0 0;padding-top:14px;text-align:center;font-size:16px;font-variant-numeric:lining-nums}
 .mid{margin:auto;text-align:center;font-size:19px}
 .mid b{display:block;font:400 clamp(28px,3.2vw,40px)/1.1 var(--didot);margin:.5em 0}
 .mid p{margin:.4em 0}
@@ -108,6 +113,21 @@ h1 span:last-child{padding-left:.13em;transform:rotateY(-13deg);transform-origin
 .mid .buy{margin:1.3em 0 .5em}.mid .buy:hover{background:var(--print);color:var(--paper)}
 .mid .shop{font-size:16px;font-style:italic}
 #author .buy{margin-top:34px;font-size:20px}#author .buy:hover{background:var(--pale);color:#000}
+.folio button{position:absolute;right:-8px;bottom:-9px;padding:9px 8px;font:italic 16px/1.6 var(--text);opacity:.72;transition:opacity .25s}
+.folio button:hover{opacity:1;text-decoration:underline 1px;text-underline-offset:.25em}
+#share{box-sizing:border-box;width:min(720px,100vw - 24px);max-width:none;max-height:calc(100dvh - 24px);padding:0;border:0;background:#0c0b0c;color:var(--pale);overflow:auto;overscroll-behavior:contain}
+#share::backdrop{background:#000b}
+#share[open]{display:grid;grid-template-columns:300px 1fr}
+#share figure{margin:0;height:460px;padding:24px;box-sizing:border-box;background:#1b191a;display:grid;place-items:center}
+#share img{display:block;max-width:100%;max-height:412px;min-height:0;box-shadow:0 14px 40px #000a;transition:opacity .25s}
+#share .do{display:flex;flex-direction:column;align-items:flex-start;padding:30px 32px 26px}
+#share h2{font-size:28px;margin:0 36px 18px 0;outline:0}
+#share .size{display:flex;gap:22px;margin:0 0 20px}
+#share .size button{min-height:44px;opacity:.7;border-bottom:1px solid #0000}#share .size [aria-pressed=true]{opacity:1;border-color:currentColor}
+#share .buy{box-sizing:border-box;width:100%;justify-content:center;margin-bottom:12px;font-size:19px}#share .buy:hover{background:var(--pale);color:#000}#share .buy[hidden]{display:none}
+#share .url{margin:auto 0 0;font-size:16px;opacity:.75;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+#share .shut{position:absolute;right:8px;top:8px;width:46px;height:46px;font-size:26px;line-height:1}
+@media(max-width:700px){#share[open]{grid-template-columns:1fr}#share figure{height:min(44dvh,380px);padding:18px}#share img{max-height:calc(min(44dvh,380px) - 36px)}#share .do{padding:18px 20px 20px}#share h2{font-size:24px;margin-bottom:6px}#share .size{margin-bottom:12px}#share .url{margin-top:6px}}
 .list{margin:0;padding:0;list-style:none}
 .list button{border-bottom:1px solid #0003;width:100%;min-height:40px;text-align:left}
 .turn{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;max-width:560px;margin:44px auto 0}
@@ -183,7 +203,7 @@ footer{background:#000;color:#b5afa6;padding:0 max(5vw,20px) 40px}
  .hero{--band:112px;--title:min(12.4vw,88px);--foot:calc(var(--band) + 3.5svh);display:block;position:sticky;top:0;height:100svh;min-height:480px;max-height:none;background:#000}
  .self,.wall{position:absolute;inset:0 0 var(--band)}
  .self img{top:0;width:min(212vw,122svh);filter:none}
- .wall{z-index:2;left:50%;perspective:none;transform:translateX(var(--dx,0px));will-change:transform;background:var(--grain),radial-gradient(circle at 56% 22%,#fffaf0b0,#fffaf000 60%),linear-gradient(168deg,#d9d4ce,#bab3ae 55%,#978f8c)}
+ .wall{z-index:2;left:50%;perspective:none;transform:translateX(var(--dx,0px));will-change:transform;background:var(--grain),radial-gradient(circle at 56% 22%,var(--glow),var(--glow0) 60%),linear-gradient(168deg,var(--w1),var(--w2) 55%,var(--w3))}
  .wall::before{content:"";position:absolute;inset:0 auto 0 0;width:68%;background:linear-gradient(90deg,#000a,#0004 9%,#0001 40%,#0000)}
  .vol{--w:min(36vw,25svh);left:50%;top:13%;transform:perspective(1500px) rotateY(-27deg) rotateX(1deg)}
  .cast{left:50%;top:16%;width:min(36vw,25svh);margin-left:calc(min(36vw,25svh)*-.42);filter:blur(18px)}
@@ -205,11 +225,12 @@ footer{background:#000;color:#b5afa6;padding:0 max(5vw,20px) 40px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}#verse{height:100svh}#enter{height:auto}}
 </style>
+<script src="daylight.js"></script>
 </head>
 <body>
 <header id="enter"><div class="hero" id="hero">
  <div class="self"><img src="assets/author.jpg" width="1600" height="1600" alt="Ο Α.Ι. Πασχαλίδης, με μαύρο πουλόβερ, σκύβει προς τον φακό μέσα από το σκοτάδι"></div>
- <div class="wall"><div class="cast"></div><div class="vol"><i></i><img src="assets/book-cover.jpg" width="806" height="1280" alt="Το εξώφυλλο του βιβλίου «Γωνιά εαυτού», εκδόσεις Ενύπνιο"></div></div>
+ <div class="wall"><div class="sun"></div><div class="cast"></div><div class="vol"><i></i><img src="assets/book-cover.jpg" width="806" height="1280" alt="Το εξώφυλλο του βιβλίου «Γωνιά εαυτού», εκδόσεις Ενύπνιο"></div></div>
  <h1><span>Γωνιά</span> <span>εαυτού</span></h1>
  <p class="by">Ποίηση του Α.Ι. Πασχαλίδη</p>
  <nav aria-label="Πλοήγηση"><a href="#read">Διαβάστε</a><a href="#contents">Περιεχόμενα</a><a href="#author">Ο ποιητής</a><a href="https://www.politeianet.gr/el/products/9786182500507-gonia-eaftou" target="_blank" rel="noopener">Αγορά</a></nav>
@@ -246,6 +267,18 @@ footer{background:#000;color:#b5afa6;padding:0 max(5vw,20px) 40px}
   </div>
  </div></section>
 </main>
+<dialog id="share" aria-labelledby="shareName">
+ <figure><img alt=""></figure>
+ <div class="do">
+  <h2 id="shareName" tabindex="-1" autofocus></h2>
+  <div class="size"><button data-size="post">Δημοσίευση</button><button data-size="story">Story</button></div>
+  <button class="buy" data-do="send" hidden>Στείλτε την εικόνα</button>
+  <a class="buy" data-do="save">Αποθηκεύστε την εικόνα</a>
+  <button class="buy" data-do="copy" aria-live="polite">Αντιγράψτε τον σύνδεσμο</button>
+  <p class="url"></p>
+ </div>
+ <button class="shut" aria-label="Κλείσιμο">×</button>
+</dialog>
 <footer><div class="split"><span>Γωνιά εαυτού, εκδόσεις Ενύπνιο</span><span>© Α.Ι. Πασχαλίδης</span></div></footer>
 <script src="poems.js"></script>
 <script src="contents.js"></script>
@@ -259,7 +292,7 @@ const small=matchMedia('(max-width:700px)'), calm=matchMedia('(prefers-reduced-m
 const {opening,sections}=window.CONTENTS, cut=l=>l.split('|').map(x=>x.trim());
 const folio=Object.fromEntries([opening,...sections.flatMap(x=>x[1].split('\n'))].map(cut));
 const blank={cls:'',html:'',skip:1,name:''};
-const sheet=(p,lines,first)=>(first?`<h3>${esc(p.title)}</h3>`:'')+`<p class="poem">${lines.map(l=>`<span>${esc(l)}</span>`).join('')}</p><p class="folio">${first&&folio[p.title]?`[ ${folio[p.title]} ]`:'&nbsp;'}</p>`;
+const sheet=(p,lines,first)=>(first?`<h3>${esc(p.title)}</h3>`:'')+`<p class="poem">${lines.map(l=>`<span>${esc(l)}</span>`).join('')}</p><p class="folio">${first&&folio[p.title]?`[ ${folio[p.title]} ]`:'&nbsp;'}${p.slug?`<button data-share="${p.slug}" aria-label="Μοιραστείτε: ${esc(p.title)}">Μοιραστείτε</button>`:''}</p>`;
 
 // Split each poem into as many pages as it needs at the current page size.
 function split(p){
@@ -314,10 +347,19 @@ function label(){
  $('prev').disabled=!ok(step(-1)); $('next').disabled=!ok(step(1));
  book.classList.toggle('closed',b===0);
 }
+// The address bar always holds the poem that is open, so it can be copied, or reloaded later.
+const slugAt=h=>poems.findIndex(p=>p.slug&&p.slug===decodeURIComponent(h.slice(1)));
+function address(){
+ const b=base(at), names=[pages[at].name,pages[b].name], p=poems.find(p=>p.title===names[0])||!small.matches&&poems.find(p=>p.title===names[1]);
+ try{
+  if(p?.slug){if(location.hash!=='#'+p.slug)history.replaceState(null,'','#'+p.slug)}
+  else if(slugAt(location.hash)>=0)history.replaceState(null,'',location.pathname+location.search);
+ }catch{}
+}
 function settle(){
  const b=base(at);
  $('left').innerHTML=small.matches?'':draw(b); $('right').innerHTML=draw(small.matches?at:b+1);
- label();
+ label(); address();
 }
 // Lift the page that leads to n. The caller moves it with to(p), 0 to 1, then lets it fall with drop().
 const angle=(p,end)=>Math.acos(1-(1-Math.cos(end*Math.PI/180))*p)*180/Math.PI; // the page's edge keeps up with the finger
@@ -397,6 +439,7 @@ book.addEventListener('wheel',e=>{
 },{passive:false});
 book.onclick=e=>{
  if(swiped||e.target.closest('a'))return;
+ const s=e.target.closest('[data-share]'); if(s)return offer(s.dataset.share);
  const b=e.target.closest('[data-go]'); if(b)return go(start[b.dataset.go]);
  const r=book.getBoundingClientRect(); go(step((e.clientX-r.left)/r.width<(small.matches?.28:.5)?-1:1));
 };
@@ -413,7 +456,54 @@ function relay(force){
 small.addEventListener('change',()=>relay(1));
 let wait=0; addEventListener('resize',()=>{clearTimeout(wait);wait=setTimeout(relay,200)});
 document.fonts?.ready.then(()=>relay(1));
+// Someone arrived with a poem's link: open the book there. On a reload the browser keeps its own place.
+const asked=slugAt(location.hash);
+if(asked>=0){
+ at=start[asked];
+ if(performance.getEntriesByType('navigation')[0]?.type!=='reload'){
+  const show=()=>$('read').scrollIntoView({behavior:'instant'}); show(); addEventListener('load',show,{once:true});
+ }
+}
+addEventListener('hashchange',()=>{const i=slugAt(location.hash);if(i>=0){$('read').scrollIntoView();go(start[i])}});
 settle();
+
+// Share a poem: an image for Instagram, or its link
+const share=$('share'), part=q=>share.querySelector(q); let card=null, sizeNow='post', told=0;
+async function dress(size){
+ sizeNow=size; const p=card, src=`${p.slug}/${size}.jpg`, file=`${p.slug}-${size}.jpg`, send=part('[data-do=send]');
+ share.querySelectorAll('[data-size]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.size===size));
+ const img=part('img'); if(img.getAttribute('src')!==src){img.style.opacity=0;img.onload=()=>img.style.opacity=1;img.src=src} // never show the previous poem's picture
+ img.alt=`Εικόνα με το ποίημα «${p.title}»`;
+ const save=part('[data-do=save]'); save.href=src; save.download=file;
+ send.hidden=true; send.file=null;
+ if(!navigator.canShare||!matchMedia('(pointer:coarse)').matches)return;
+ try{ // fetched beforehand, because a phone only opens its share sheet straight after a tap
+  const f=new File([await(await fetch(src)).blob()],file,{type:'image/jpeg'});
+  if(card===p&&sizeNow===size&&navigator.canShare({files:[f]})){send.file=f;send.hidden=false}
+ }catch{}
+}
+function offer(slug){
+ card=poems.find(p=>p.slug===slug); part('h2').textContent=card.title;
+ part('.url').textContent=new URL(card.slug+'/',location.href.split(/[?#]/)[0]).href;
+ part('[data-do=copy]').textContent='Αντιγράψτε τον σύνδεσμο';
+ dress('post'); share.showModal();
+}
+async function copy(){
+ const text=part('.url').textContent; let done=false;
+ try{await navigator.clipboard.writeText(text);done=true}catch{
+  getSelection().selectAllChildren(part('.url')); try{done=document.execCommand('copy')}catch{}
+  if(done)getSelection().removeAllRanges();
+ }
+ const b=part('[data-do=copy]'); b.textContent=done?'Ο σύνδεσμος αντιγράφηκε':'Επιλέξτε τον σύνδεσμο παρακάτω';
+ clearTimeout(told); told=setTimeout(()=>b.textContent='Αντιγράψτε τον σύνδεσμο',2600);
+}
+share.onclick=e=>{
+ if(e.target===share||e.target.closest('.shut'))return share.close();
+ const b=e.target.closest('[data-size],[data-do]'); if(!b)return;
+ if(b.dataset.size)dress(b.dataset.size);
+ if(b.dataset.do==='copy')copy();
+ if(b.dataset.do==='send'&&b.file)navigator.share({files:[b.file]}).catch(()=>{});
+};
 
 // The cover is already in the hero, so the book opens by itself the first time it is properly in view.
 new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();if(at===1)go(step(1))}},{threshold:.35}).observe(book);
@@ -448,9 +538,11 @@ document.querySelector('[data-title]').onclick=e=>{
 // The light on the two walls for each of the twelve sections.
 // It dims slowly, then goes out between ΘΕΟΠΟΙΗΣΗ and ΔΑΙΜΟΝΟΠΟΙΗΣΗ, and ends in the black of the last section.
 const NIGHT=6, mix=(a,b,t)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t))})`;
-const light=k=>k<NIGHT
- ?[mix([203,197,191],[150,142,138],k/(NIGHT-1)),mix([227,223,217],[186,179,173],k/(NIGHT-1))]
- :[mix([24,21,22],[0,0,0],(k-NIGHT)/(last-NIGHT)),mix([56,51,52],[0,0,0],(k-NIGHT)/(last-NIGHT))];
+const light=k=>{ // starts from the walls as they are at this hour
+ const {left,right,dark}=room, by=(c,m)=>c.map(v=>v*m), t=k/(NIGHT-1), u=(k-NIGHT)/(last-NIGHT);
+ if(k<NIGHT)return dark?[mix(left,by(left,.75),t),mix(right,by(right,.75),t)]:[mix(left,[150,142,138],t),mix(right,[186,179,173],t)];
+ return dark?[mix(by(left,.42),[0,0,0],u),mix(by(right,.5),[0,0,0],u)]:[mix([24,21,22],[0,0,0],u),mix([56,51,52],[0,0,0],u)];
+};
 const planes=stage.querySelectorAll('.plane');
 let now=-1;
 function roll(){
@@ -485,6 +577,7 @@ function frame(){
  if(pinned.matches)roll();
 }
 const ask=()=>{due||=requestAnimationFrame(frame)};
+addEventListener('daylight',()=>{now=-1;ask()});
 addEventListener('scroll',ask,{passive:true}); addEventListener('resize',ask);
 pinned.onchange=()=>{
  now=-1; stage.classList.remove('night'); words.forEach(w=>w.removeAttribute('style'));
