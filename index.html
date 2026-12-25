@@ -105,6 +105,8 @@ h1 span:last-child{padding-left:.13em;transform:rotateY(-13deg);transform-origin
 .poem span{display:block;padding-left:1.4em;text-indent:-1.4em;min-height:1.65em}
 .page>*{flex:none}
 .probe{visibility:hidden}
+.poem em{font-style:normal}
+@media(max-width:700px){.page h3.tight{margin:-22px 0 10px}.page .list button{min-height:0;padding-top:4px;padding-bottom:4px;line-height:1.75}}
 .folio{position:relative;margin:auto 0 0;padding-top:14px;text-align:center;font-size:16px;font-variant-numeric:lining-nums}
 .mid{margin:auto;text-align:center;font-size:19px}
 .mid b{display:block;font:400 clamp(28px,3.2vw,40px)/1.1 var(--didot);margin:.5em 0}
@@ -286,13 +288,14 @@ footer{background:#000;color:#b5afa6;padding:0 max(5vw,20px) 40px}
 {
 const $=i=>document.getElementById(i), book=$('book'), poems=window.POEMS||[];
 const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+const inked=l=>esc(l).replace(/_([^_]+)_/g,'<em>$1</em>');
 const small=matchMedia('(max-width:700px)'), calm=matchMedia('(prefers-reduced-motion:reduce)');
 
 // Printed page numbers come from contents.js.
 const {opening,sections}=window.CONTENTS, cut=l=>l.split('|').map(x=>x.trim());
 const folio=Object.fromEntries([opening,...sections.flatMap(x=>x[1].split('\n'))].map(cut));
 const blank={cls:'',html:'',skip:1,name:''};
-const sheet=(p,lines,first)=>(first?`<h3>${esc(p.title)}</h3>`:'')+`<p class="poem">${lines.map(l=>`<span>${esc(l)}</span>`).join('')}</p><p class="folio">${first&&folio[p.title]?`[ ${folio[p.title]} ]`:'&nbsp;'}${p.slug?`<button data-share="${p.slug}" aria-label="Μοιραστείτε: ${esc(p.title)}">Μοιραστείτε</button>`:''}</p>`;
+const sheet=(p,lines,first)=>(first?`<h3>${esc(p.title)}</h3>`:'')+`<p class="poem">${lines.map(l=>`<span>${inked(l)}</span>`).join('')}</p><p class="folio">${first&&folio[p.title]?`[ ${folio[p.title]} ]`:'&nbsp;'}${p.slug?`<button data-share="${p.slug}" aria-label="Μοιραστείτε: ${esc(p.title)}">Μοιραστείτε</button>`:''}</p>`;
 
 // Split each poem into as many pages as it needs at the current page size.
 function split(p){
@@ -323,7 +326,7 @@ function build(){
   {cls:'inside',html:'',skip:1},
   {cls:'',name:'Σύρετε τη σελίδα',html:'<div class="mid"><p>Α.Ι. Πασχαλίδης</p><b>Γωνιά εαυτού</b><p>ποίηση</p></div>'},
   // The list of poems is only worth a page once there are three or more.
-  poems.length<3?blank:{cls:'',name:'Περιεχόμενα',html:'<h3>Σε αυτή την έκδοση</h3><ul class="list">'+poems.map((p,i)=>`<li><button data-go="${i}">${esc(p.title)}</button></li>`).join('')+'</ul>'},
+  poems.length<3?blank:{cls:'',name:'Περιεχόμενα',html:'<h3 class="tight">Σε αυτή την έκδοση</h3><ul class="list">'+poems.map((p,i)=>`<li><button data-go="${i}">${esc(p.title)}</button></li>`).join('')+'</ul>'},
  ];
  poems.forEach((p,i)=>{start[i]=pages.length; split(p).forEach((a,k)=>pages.push({cls:'',name:p.title,html:sheet(p,a,!k)}))});
  if(pages.length%2===0)pages.push(blank);
