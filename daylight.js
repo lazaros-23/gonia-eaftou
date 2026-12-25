@@ -36,7 +36,7 @@ window.daylight=(hour,date=new Date())=>{
   // and the book's shadow falls away from the light
   cx:`${dark?22:Math.round(46-f*78)}px`, cy:`${dark?16:Math.round(30-low*20)}px`};
  for(const k in vars)root.style.setProperty('--'+k,vars[k]);
- window.room={left,right,dark}; dispatchEvent(new Event('daylight'));
+ window.room={left,right,dark,hour:a}; dispatchEvent(new Event('daylight'));
 };
 const asked=parseFloat(new URLSearchParams(location.search).get('hour')), hour=asked>=0&&asked<=24?asked:undefined;
 daylight(hour);
