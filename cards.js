@@ -31,14 +31,17 @@ function rows(line,z,width,font){
  const a=out.at(-2), b=out.at(-1); if(a&&b.length===1&&a.length>3)b.unshift(a.pop()); // no word is left alone
  return out;
 }
-const poemRows=(lines,z,width)=>lines.map(l=>l.trim()?rows(l,z,width):null);
+const known=new Map(); // each verse is measured once per type size
+const verseRows=(l,z,width)=>{const k=z+'|'+width+'|'+l;if(!known.has(k))known.set(k,rows(l,z,width));return known.get(k)};
+const poemRows=(lines,z,width)=>lines.map(l=>l.trim()?verseRows(l,z,width):null);
 const tall=(r,z)=>r.reduce((s,x)=>s+(x?x.length*LINE:GAP)*z,0);
 const titleTall=(p,z,width)=>rows(p.title,z,width,head(z*1.14)).length*z*1.3+z*.62;
 
 function slides(p,size,light){
  const S=SIZES[size], width=S.w-2*S.x, photo=LIGHTS[light].photo&&size!=='link', all=p.text.split('\n').map(l=>l.trimEnd());
  const room=(first,z)=>first&&photo?S.end-S.verse:S.end-S.top-(first?titleTall(p,z,width):0);
- const fits=(a,first,z)=>tall(poemRows(a,z,width),z)<=room(first,z);
+ const least=(a,z)=>a.reduce((s,l)=>s+(l.trim()?LINE:GAP)*z,0); // its height if no verse breaks
+ const fits=(a,first,z)=>least(a,z)<=room(first,z)&&tall(poemRows(a,z,width),z)<=room(first,z);
  // A short poem goes on one image, in the largest type that keeps its verses whole.
  for(let z=66;z>=(all.length<5?44:50);z-=2)if(fits(all,true,z)&&poemRows(all,z,width).every(r=>!r||r.length===1))return[{lines:all,z,first:true}];
  for(let z=62;z>=54;z-=2)if(fits(all,true,z))return[{lines:all,z,first:true}];
@@ -88,6 +91,6 @@ function paint(canvas,p,slide,size,light,photo){
  c.fillText('Α.Ι. Πασχαλίδης, ',x,fy); const a=c.measureText('Α.Ι. Πασχαλίδης, ').width; c.font=slant; c.fillText('Γωνιά εαυτού',x+a,fy); fy-=s*1.4;
  if(!big){c.font=`400 ${s*1.08}px "GFS Didot",Didot,serif`;c.fillText(p.title,x,fy)}
 }
-const ready=p=>Promise.all([body(58),body(58,true),'400 33px "EB Garamond"','italic 400 33px "EB Garamond"',head(66)].map(f=>document.fonts.load(f,p.title+p.text+'Α.Ι. Πασχαλίδης gonia').catch(()=>{})));
+const ready=p=>Promise.all([body(58),body(58,true),'400 33px "EB Garamond"','italic 400 33px "EB Garamond"',head(66)].map(f=>document.fonts.load(f,p.title+p.text+'Α.Ι. Πασχαλίδης gonia').catch(()=>{}))).then(()=>{if(!ready.done){ready.done=1;known.clear()}});
 return{LIGHTS,SIZES,slides,paint,ready};
 })();

@@ -27,7 +27,7 @@
  /* set by daylight.js; these are the midday values */
  --w1:#d9d4ce;--w2:#bab3ae;--w3:#978f8c;--glow:#fffaf0b0;--glow0:#fffaf000;--dim:1;--sun:#fffdf69e;--sx:19%;--sy:26%;--sh:34%;--sk:0deg;--cx:26px;--cy:14px;
  --didot:"GFS Didot",Didot,"Times New Roman",serif;--text:"EB Garamond",Georgia,serif;
- --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .09 0 0 0 0 .09 0 0 0 .55 -.12'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.34'/%3E%3C/svg%3E");
+ --grain:url("assets/grain.png");
  /* Two walls meeting at the middle of the screen */
  --corner:linear-gradient(90deg,#0000 30%,#1a141829 50%,#0000 50%),linear-gradient(90deg,#1a14180f 50%,#0000 66%),linear-gradient(90deg,var(--left) 50%,var(--right) 50%)}
 *{box-sizing:border-box;min-width:0}
@@ -315,8 +315,9 @@ function split(p){
  const fits=(a,first)=>{probe.innerHTML=sheet(p,a,first);return probe.lastChild.getBoundingClientRect().bottom<=room()};
  const parts=[]; let rest=trim(p.text.split('\n'));
  while(rest.length){
-  let n=rest.length; const first=!parts.length;
-  while(n>1&&!fits(trim(rest.slice(0,n)),first))n--;
+  const first=!parts.length;
+  let n=1, over=rest.length+1; // the most lines that fit, found by halving
+  while(over-n>1){const m=(n+over)>>1; if(fits(trim(rest.slice(0,m)),first))n=m;else over=m}
   if(n<rest.length){
    // prefer to turn the page between stanzas, and never leave one or two lines alone
    const gap=rest.slice(0,n+1).findLastIndex(l=>!l.trim()); if(gap>n*.55)n=gap;
